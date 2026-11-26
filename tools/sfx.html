@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SFX Generator — HGS Tools</title>
+<meta name="description" content="Generate retro and dark sound effects in the browser: shots, hits, explosions, screams, creaks, bells. Tweak, mutate, export WAV or a ZIP of variations.">
+<meta name="theme-color" content="#070507">
+<link rel="icon" href="../assets/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body data-root=".." data-tool="sfx">
+<div class="app">
+  <aside class="side" id="side"></aside>
+
+  <main class="main">
+    <div class="page-head">
+      <div>
+        <div class="lbl kicker">✠ Audio</div>
+        <h1 class="h">SFX Generator</h1>
+      </div>
+      <div class="row">
+        <button class="btn" id="play" title="Space">Play ▶</button>
+        <button class="btn" id="mutate">Mutate ~</button>
+        <button class="btn btn-blood" id="saveWav">Download WAV</button>
+      </div>
+    </div>
+
+    <div class="field">
+      <span class="lbl">Summon</span>
+      <div class="row" style="gap:6px" id="presets"></div>
+    </div>
+
+    <div class="sfx-grid">
+      <div class="sfx-left">
+        <div class="panel sfx-group">
+          <div class="up-head"><span class="lbl" id="sndName">—</span><span class="mono muted" id="sndInfo">—</span></div>
+          <canvas id="wave" title="Click to play"></canvas>
+          <div class="row" style="gap:6px">
+            <button class="chip on" id="autoplay">Auto-play: On</button>
+          </div>
+        </div>
+        <div class="panel export">
+          <span class="lbl">Export</span>
+          <button class="chip" id="batch">8 variations → ZIP</button>
+          <button class="chip" id="copyLink">Copy share link</button>
+        </div>
+        <div class="panel sfx-group">
+          <span class="lbl">History</span>
+          <div class="queue" id="hist"></div>
+        </div>
+      </div>
+
+      <div class="sfx-params" id="params"></div>
+    </div>
+
+    <p class="muted" style="font-size:16px">Every click on a preset forges a new variation · Space plays · double-click a slider to reset it · WAV is mono 44.1 kHz 16-bit, free to use in any game.</p>
+  </main>
+</div>
+<script src="../js/layout.js"></script>
+<script src="../js/zip.js"></script>
+<script src="../js/sfx.js"></script>
+</body>
+</html>

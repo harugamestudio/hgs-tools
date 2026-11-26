@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Names &amp; Lore — HGS Tools</title>
+<meta name="description" content="Dark fantasy name and lore generator for games: demons, cults, saints, relics, places, characters and beasts. Seeds, favorites, export TXT / JSON / CSV.">
+<meta name="theme-color" content="#070507">
+<link rel="icon" href="../assets/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body data-root=".." data-tool="lore">
+<div class="app">
+  <aside class="side" id="side"></aside>
+
+  <main class="main">
+    <div class="page-head">
+      <div>
+        <div class="lbl kicker">✠ Text</div>
+        <h1 class="h">Names &amp; Lore</h1>
+      </div>
+      <div class="row">
+        <button class="btn" id="copyAll">Copy All</button>
+        <button class="btn btn-blood" id="summon" title="Space">Summon ↻</button>
+      </div>
+    </div>
+
+    <div class="row" style="gap:22px">
+      <div class="field"><span class="lbl">Category</span><div class="row" style="gap:5px" id="cats"></div></div>
+    </div>
+    <div class="row" style="gap:22px">
+      <div class="field"><span class="lbl">Name flavor</span><div class="row" style="gap:5px" id="flavors"></div></div>
+      <div class="field"><span class="lbl">Lore</span><div class="row" style="gap:5px" id="loreNs"></div></div>
+      <div class="field"><span class="lbl">Count</span><div class="row" style="gap:5px" id="counts"></div></div>
+      <div class="field"><label class="lbl" for="seed">Seed</label>
+        <div class="row" style="gap:5px"><input class="input" id="seed" style="width:120px;height:30px" maxlength="24"><button class="chip sm" id="copySeed">Copy</button></div>
+      </div>
+    </div>
+
+    <div class="lore-grid">
+      <div class="lore-cards" id="cards"></div>
+      <div class="lore-side">
+        <div class="panel">
+          <div class="up-head"><span class="lbl">Favorites ★</span><span class="mono muted" id="favCount">0</span></div>
+          <div class="queue" id="favs"></div>
+          <div class="row" style="gap:5px">
+            <button class="chip sm" data-exp="favs:txt">TXT</button>
+            <button class="chip sm" data-exp="favs:json">JSON</button>
+            <button class="chip sm" data-exp="favs:csv">CSV</button>
+            <button class="chip sm" id="clearFavs">Clear</button>
+          </div>
+        </div>
+        <div class="panel export">
+          <span class="lbl">Export this page</span>
+          <div class="row" style="gap:5px">
+            <button class="chip sm" data-exp="items:txt">TXT</button>
+            <button class="chip sm" data-exp="items:json">JSON</button>
+            <button class="chip sm" data-exp="items:csv">CSV</button>
+          </div>
+          <p class="muted" style="font-size:15px">Click a card to copy it · ✠ locks it for the next summon · ★ saves it (kept in this browser) · same seed = same results.</p>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+<script src="../js/layout.js"></script>
+<script src="../js/lore.js"></script>
+</body>
+</html>

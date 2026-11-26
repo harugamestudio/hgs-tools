@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pixel Upscaler — HGS Tools</title>
+<meta name="description" content="Upscale pixel art and images in the browser: Super-xBR, AI (ESRGAN), Scale2x/3x, Nearest. Zoomable views, batch to ZIP.">
+<meta name="theme-color" content="#070507">
+<link rel="icon" href="../assets/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body data-root=".." data-tool="upscaler">
+<div class="app">
+  <aside class="side" id="side"></aside>
+
+  <main class="main">
+    <div class="page-head">
+      <div>
+        <div class="lbl kicker">✠ Graphics</div>
+        <h1 class="h">Pixel Upscaler</h1>
+      </div>
+      <div class="row">
+        <button class="btn" id="addFiles">Add Images</button>
+        <button class="btn" id="addFolder">Add Folder</button>
+        <button class="btn" id="saveOne">Download PNG</button>
+        <button class="btn btn-blood" id="saveAll">Download All</button>
+        <input id="fileIn" type="file" accept="image/png,image/gif,image/webp,image/bmp,image/jpeg" multiple hidden>
+        <input id="folderIn" type="file" webkitdirectory multiple hidden>
+      </div>
+    </div>
+
+    <div class="row" style="gap:22px">
+      <div class="field"><span class="lbl">Scale</span><div class="row" style="gap:6px" id="scales"></div></div>
+      <div class="field"><span class="lbl">Algorithm</span><div class="row" style="gap:6px" id="algos"></div></div>
+      <div class="field"><span class="lbl">Background</span><div class="row" style="gap:6px" id="bgs"></div></div>
+      <div class="field"><span class="lbl">View</span><div class="row" style="gap:6px">
+        <button class="chip on" id="syncBtn" title="Zoom and pan both views together">Sync views</button>
+        <button class="chip" id="gridBtn" title="Shown from 800% zoom">Pixel grid</button>
+      </div></div>
+    </div>
+
+    <div class="up-grid">
+      <div class="up-views">
+        <div class="panel up-view" id="inPanel">
+          <div class="up-head"><span class="lbl">Original</span><span class="mono muted"><span class="view-pos" id="inPos"></span><span id="inSize">—</span></span></div>
+          <div class="viewer empty" id="inView">
+            <canvas></canvas>
+            <span class="muted view-hint" id="dropHint">Drop PNG files or a folder here — or click</span>
+          </div>
+          <div class="row view-bar">
+            <button class="chip" data-act="out" title="Zoom out">−</button>
+            <span class="mono zl" id="inZoom">—</span>
+            <button class="chip" data-act="in" title="Zoom in">+</button>
+            <button class="chip" data-act="fit">Fit</button>
+            <button class="chip" data-act="one">1:1</button>
+            <button class="chip" data-act="full" title="Fullscreen">⛶</button>
+          </div>
+        </div>
+        <div class="panel up-view" id="outPanel">
+          <div class="up-head"><span class="lbl" id="outLbl">Result</span><span class="mono muted"><span class="view-pos" id="outPos"></span><span id="outSize">—</span></span></div>
+          <div class="viewer" id="outView">
+            <canvas></canvas>
+            <span class="muted view-hint" id="outHint"></span>
+            <div class="view-progress" id="outBar" style="display:none"><i></i></div>
+          </div>
+          <div class="row view-bar">
+            <button class="chip" data-act="out" title="Zoom out">−</button>
+            <span class="mono zl" id="outZoom">—</span>
+            <button class="chip" data-act="in" title="Zoom in">+</button>
+            <button class="chip" data-act="fit">Fit</button>
+            <button class="chip" data-act="one">1:1</button>
+            <button class="chip" data-act="full" title="Fullscreen">⛶</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel up-queue">
+        <div class="up-head"><span class="lbl">Queue</span><span class="mono muted" id="qCount">0</span></div>
+        <div id="queue" class="queue"></div>
+        <button class="chip" id="clearQ" style="margin-top:10px">Clear queue</button>
+      </div>
+    </div>
+
+    <p class="muted" style="font-size:16px">Scroll to zoom at the cursor · drag to pan · pinch on touch · double-click to fit. Zoom in without limit; zoom out stops when the whole image is visible (or at 100% for small sprites).</p>
+    <div class="panel algo-help">
+      <span class="lbl">Which algorithm?</span>
+      <p><b>xBR · Crisp</b> — for pixel art: smooth Super-xBR contours, but every pixel keeps a color from the original palette. Clean, sharp, no mud.</p>
+      <p><b>Super-xBR</b> — smooth edges for anti-aliased art, icons, UI, small renders. Blends new colors.</p>
+      <p><b>AI · Fast / AI · Max</b> — neural network (ESRGAN) that invents real detail for art, renders, photos, textures. The model is downloaded once (~3 MB / ~29 MB) and runs on your GPU; Max is much slower.</p>
+      <p><b>Scale2x / 3x</b> — classic retro look, keeps the exact palette; only changes clean pixel art with no anti-aliasing.</p>
+      <p><b>Nearest</b> — just bigger square pixels.</p>
+    </div>
+  </main>
+</div>
+<script src="../js/layout.js"></script>
+<script src="../js/zip.js"></script>
+<script src="../js/upscaler.js"></script>
+</body>
+</html>

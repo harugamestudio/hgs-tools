@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Icon Forge — HGS Tools</title>
+<meta name="description" content="One image → every icon: Windows .ico, macOS .icns, iOS AppIcon, Android adaptive, favicons + PWA manifest, Linux, Steam. Pixel-art aware. In the browser.">
+<meta name="theme-color" content="#070507">
+<link rel="icon" href="../assets/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body data-root=".." data-tool="icons">
+<div class="app">
+  <aside class="side" id="side"></aside>
+
+  <main class="main">
+    <div class="page-head">
+      <div>
+        <div class="lbl kicker">✠ Graphics</div>
+        <h1 class="h">Icon Forge</h1>
+      </div>
+      <div class="row">
+        <button class="btn" id="openBtn">Open Image</button>
+        <button class="btn btn-blood" id="zipBtn">Download ZIP</button>
+        <input id="fileIn" type="file" accept="image/png,image/webp,image/jpeg,image/gif,image/bmp,image/svg+xml" hidden>
+        <input id="smallIn" type="file" accept="image/png,image/webp,image/gif,image/bmp" hidden>
+      </div>
+    </div>
+
+    <div class="if-grid">
+      <div class="if-side">
+        <div class="panel">
+          <div class="up-head"><span class="lbl">Source</span><span class="mono muted" id="srcSize">—</span></div>
+          <div class="if-src" id="srcBox"><canvas id="srcCv"></canvas><span class="muted view-hint" id="srcHint">Drop an image here</span></div>
+          <p class="muted" style="font-size:15px">Best: square PNG, 1024 px or larger. Pixel art: any size.</p>
+          <div class="up-head"><span class="lbl">Small sizes (optional)</span><span class="mono muted" id="smallSize">—</span></div>
+          <div class="row" style="gap:6px">
+            <button class="chip sm" id="smallBtn">Add 16–32 px version</button>
+            <button class="chip sm" id="smallClear" hidden>Remove</button>
+          </div>
+          <p class="muted" style="font-size:15px">A hand-drawn tiny icon looks better than a shrunk big one. Used for every size ≤ 32 px.</p>
+        </div>
+
+        <div class="panel">
+          <span class="lbl">Design</span>
+          <div class="field"><span class="nf-l">Fit</span><div class="row" style="gap:5px" id="fitChips"></div></div>
+          <label class="sl"><span class="sl-name">Padding</span><input type="range" id="pad" min="0" max="30" value="0"><span class="mono sl-val" id="padVal">0%</span></label>
+          <div class="field"><span class="nf-l">Shape (Windows, Linux, Web, PNG)</span><div class="row" style="gap:5px" id="shapeChips"></div></div>
+          <div class="field"><span class="nf-l">Background</span>
+            <div class="row" style="gap:6px;align-items:center">
+              <input type="color" id="color" value="#070507" aria-label="Background color">
+              <button class="chip sm on" id="transBtn">Transparent where allowed</button>
+            </div>
+          </div>
+          <div class="field"><span class="nf-l">Resampling</span><div class="row" style="gap:5px" id="resChips"></div></div>
+          <p class="muted" style="font-size:15px">iOS, Steam, Play Store and maskable icons are always opaque — they use the color above.</p>
+          <label class="nf"><span>App name (manifest, Linux)</span><input class="input" id="appName" value="My Game" maxlength="40"></label>
+        </div>
+      </div>
+
+      <div class="if-main">
+        <div class="panel">
+          <span class="lbl">At real size</span>
+          <div class="if-real dark" id="realDark"></div>
+          <div class="if-real light" id="realLight"></div>
+          <div class="row" style="gap:18px;align-items:flex-end" id="zoomed"></div>
+        </div>
+
+        <div class="panel">
+          <span class="lbl">On the platform</span>
+          <div class="if-mocks" id="mocks"></div>
+        </div>
+
+        <div class="panel">
+          <div class="up-head"><span class="lbl">Platforms in the ZIP</span><span class="mono muted" id="fileCount">—</span></div>
+          <div class="if-plats" id="plats"></div>
+          <div class="row" style="gap:6px">
+            <button class="chip sm" data-quick="ico">app.ico only</button>
+            <button class="chip sm" data-quick="icns">AppIcon.icns only</button>
+            <button class="chip sm" data-quick="png">PNG 1024</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+<script src="../js/layout.js"></script>
+<script src="../js/zip.js"></script>
+<script src="../js/icons.js"></script>
+</body>
+</html>

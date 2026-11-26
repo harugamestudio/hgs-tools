@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Palette Forge — HGS Tools</title>
+<meta name="description" content="Generate dark, game-ready color palettes. Lock colors, extract from images, export to GPL, PNG, CSS and JSON.">
+<meta name="theme-color" content="#070507">
+<link rel="icon" href="../assets/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body data-root=".." data-tool="palette">
+<div class="app">
+  <aside class="side" id="side"></aside>
+
+  <main class="main">
+    <div class="page-head">
+      <div>
+        <div class="lbl kicker">✠ Graphics</div>
+        <h1 class="h">Palette Forge</h1>
+      </div>
+      <div class="row">
+        <button class="btn" id="fromImg">From Image</button>
+        <input id="imgFile" type="file" accept="image/*" hidden>
+        <button class="btn btn-blood" id="conjure" title="Space">Conjure ↻</button>
+      </div>
+    </div>
+
+    <div class="row" style="gap:22px">
+      <div class="field">
+        <label class="lbl" for="baseText">Base</label>
+        <div class="row" style="gap:6px">
+          <input type="color" id="basePick" value="#8b0a1a" aria-label="Base color picker">
+          <input class="input" id="baseText" value="#8B0A1A" maxlength="7" style="width:110px">
+        </div>
+      </div>
+      <div class="field">
+        <span class="lbl">Harmony</span>
+        <div class="row" style="gap:6px" id="harmony"></div>
+      </div>
+      <div class="field">
+        <label class="lbl" for="count">Colors</label>
+        <input class="input" id="count" type="number" min="2" max="16" value="8" style="width:72px">
+      </div>
+    </div>
+
+    <div class="swatches" id="swatches"></div>
+    <p class="muted" style="font-size:16px">Click a color to copy it · ✠ locks it · Space conjures a new palette</p>
+
+    <div class="grid-2">
+      <div class="panel" style="display:flex;flex-direction:column;gap:8px">
+        <span class="lbl">Live preview</span>
+        <canvas id="preview" width="480" height="240" style="width:100%;image-rendering:pixelated;border:1px solid var(--line)"></canvas>
+      </div>
+      <div class="panel">
+        <span class="lbl">Contrast vs darkest</span>
+        <div id="contrast" style="margin-top:6px"></div>
+      </div>
+      <div class="panel export">
+        <span class="lbl">Export</span>
+        <button class="chip" data-exp="png">PNG strip</button>
+        <button class="chip" data-exp="gpl">GPL · GIMP / Aseprite</button>
+        <button class="chip" data-exp="css">CSS variables</button>
+        <button class="chip" data-exp="json">JSON</button>
+        <button class="chip" data-exp="hex">Copy HEX list</button>
+        <button class="chip" data-exp="link">Copy share link</button>
+      </div>
+    </div>
+  </main>
+</div>
+<script src="../js/layout.js"></script>
+<script src="../js/palette.js"></script>
+</body>
+</html>

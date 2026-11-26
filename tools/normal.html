@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Normal Maps — HGS Tools</title>
+<meta name="description" content="Generate normal, height and AO maps for 2D sprites and textures in the browser. Edge bevel from alpha, detail from luminance, live lighting preview, OpenGL or DirectX.">
+<meta name="theme-color" content="#070507">
+<link rel="icon" href="../assets/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body data-root=".." data-tool="normal">
+<div class="app">
+  <aside class="side" id="side"></aside>
+
+  <main class="main">
+    <div class="page-head">
+      <div>
+        <div class="lbl kicker">✠ Graphics</div>
+        <h1 class="h">Normal Maps</h1>
+      </div>
+      <div class="row">
+        <button class="btn" id="openBtn">Open Sprite</button>
+        <button class="btn btn-blood" id="zipBtn">Download Maps</button>
+        <input id="fileIn" type="file" accept="image/png,image/webp,image/gif,image/bmp,image/jpeg" hidden>
+        <input id="batchIn" type="file" accept="image/png,image/webp,image/gif,image/bmp,image/jpeg" multiple hidden>
+      </div>
+    </div>
+
+    <div class="ss-grid">
+      <div class="ss-main">
+        <div class="panel up-view">
+          <div class="up-head">
+            <div class="row" style="gap:5px" id="views"></div>
+            <span class="mono muted"><span class="view-pos" id="pos"></span><span id="size">—</span></span>
+          </div>
+          <div class="viewer" id="view">
+            <canvas></canvas>
+            <span class="muted view-hint" id="hint"></span>
+          </div>
+          <div class="row view-bar">
+            <button class="chip" data-act="out" title="Zoom out">−</button>
+            <span class="mono zl" id="zoom">—</span>
+            <button class="chip" data-act="in" title="Zoom in">+</button>
+            <button class="chip" data-act="fit">Fit</button>
+            <button class="chip" data-act="one">1:1</button>
+            <span class="row" style="gap:5px;margin-left:8px" id="bgs"></span>
+          </div>
+          <p class="muted" style="font-size:15px">Lit view: move the mouse over the sprite to move the light. Scroll to zoom, drag to pan.</p>
+        </div>
+      </div>
+
+      <div class="ss-side">
+        <div class="panel">
+          <span class="lbl">Shape</span>
+          <label class="sl"><span class="sl-name">Strength</span><input type="range" data-p="strength" min="0.2" max="10" step="0.1"><span class="mono sl-val"></span></label>
+          <div class="field"><span class="nf-l">Edge bevel (from alpha)</span><div class="row" style="gap:5px" id="shapes"></div></div>
+          <label class="sl"><span class="sl-name">Bevel width</span><input type="range" data-p="bevel" min="1" max="48" step="1"><span class="mono sl-val"></span></label>
+          <label class="sl"><span class="sl-name">Detail</span><input type="range" data-p="detail" min="0" max="2" step="0.05"><span class="mono sl-val"></span></label>
+          <label class="sl"><span class="sl-name">Smooth</span><input type="range" data-p="blur" min="0" max="8" step="1"><span class="mono sl-val"></span></label>
+          <label class="sl"><span class="sl-name">AO</span><input type="range" data-p="ao" min="0" max="3" step="0.05"><span class="mono sl-val"></span></label>
+          <div class="row" style="gap:5px">
+            <button class="chip sm" data-t="invert" title="Dark pixels become high">Invert detail</button>
+            <button class="chip sm" data-t="wrap" title="For tiling textures: edges wrap around">Seamless</button>
+          </div>
+          <div class="field"><span class="nf-l">Green channel</span><div class="row" style="gap:5px" id="ys"></div></div>
+        </div>
+
+        <div class="panel">
+          <span class="lbl">Light (preview only)</span>
+          <div class="row" style="gap:6px;align-items:center">
+            <input type="color" id="lightColor" value="#ffd9a8" aria-label="Light color">
+            <button class="chip sm" data-t="orbit">Orbit</button>
+            <button class="chip sm" data-t="useAO">Use AO</button>
+          </div>
+          <label class="sl"><span class="sl-name">Height</span><input type="range" data-p="lightZ" min="0.05" max="2" step="0.05"><span class="mono sl-val"></span></label>
+          <label class="sl"><span class="sl-name">Radius</span><input type="range" data-p="radius" min="0.3" max="4" step="0.1"><span class="mono sl-val"></span></label>
+          <label class="sl"><span class="sl-name">Ambient</span><input type="range" data-p="ambient" min="0" max="1" step="0.02"><span class="mono sl-val"></span></label>
+          <label class="sl"><span class="sl-name">Shine</span><input type="range" data-p="spec" min="0" max="1.5" step="0.05"><span class="mono sl-val"></span></label>
+        </div>
+
+        <div class="panel export">
+          <span class="lbl">Export</span>
+          <button class="chip" data-exp="normal">Normal map PNG</button>
+          <button class="chip" data-exp="height">Height map PNG</button>
+          <button class="chip" data-exp="ao">AO map PNG</button>
+          <button class="chip" data-exp="batch" title="Same settings for many sprites">Batch: many sprites → ZIP</button>
+          <p class="muted" style="font-size:15px">Files: <span class="mono">name_normal.png</span>, <span class="mono">_height</span>, <span class="mono">_ao</span>. Alpha is kept. Unity &amp; Godot: OpenGL · Unreal: DirectX.</p>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+<script src="../js/layout.js"></script>
+<script src="../js/zip.js"></script>
+<script src="../js/viewer.js"></script>
+<script src="../js/normal.js"></script>
+</body>
+</html>

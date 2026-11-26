@@ -1,0 +1,27 @@
+Copyright (c) 2026 HARU Game Studio. All rights reserved.
+
+HGS Tools — the source code, design and assets in this repository — is the
+property of HARU Game Studio. You may view the code and use the tools through
+the official website or a local copy for your own projects.
+
+Without written permission from HARU Game Studio you may not copy, modify,
+publish, redistribute, sublicense or sell this code, its design or its assets,
+in whole or in part, or host your own public copy of the tools.
+
+YOUR OUTPUT IS YOURS. Everything you create with HGS Tools — palettes, images,
+upscaled art, icons, sprite sheets, normal / height / AO maps, sound effects,
+names and texts — belongs to you. You may use it for any purpose, including
+commercial games and products, with no attribution required.
+
+Third-party components keep their own licenses:
+- Super-xBR scaling algorithm by Hyllian — MIT License (reimplemented here).
+- ESRGAN models by UpscalerJS — MIT License; TensorFlow.js — Apache License 2.0.
+  Both are loaded from jsDelivr at runtime, only when an AI mode is used.
+- Fonts Cinzel, Cormorant Garamond and IBM Plex Mono — SIL Open Font License 1.1,
+  loaded from Google Fonts.
+
+THE TOOLS ARE PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND. IN NO EVENT SHALL
+HARU GAME STUDIO BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY ARISING
+FROM THE USE OF THE TOOLS.
+
+Contact: https://harugamestudio.github.io

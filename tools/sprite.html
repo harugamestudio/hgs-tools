@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sprite Sheets — HGS Tools</title>
+<meta name="description" content="Slice sprite sheets into frames, pack frames into sheets, preview animations and export PNG, JSON, ZIP or animated GIF — in the browser.">
+<meta name="theme-color" content="#070507">
+<link rel="icon" href="../assets/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body data-root=".." data-tool="sprite">
+<div class="app">
+  <aside class="side" id="side"></aside>
+
+  <main class="main">
+    <div class="page-head">
+      <div>
+        <div class="lbl kicker">✠ Graphics</div>
+        <h1 class="h">Sprite Sheets</h1>
+      </div>
+      <div class="row">
+        <button class="btn" id="openSheet" data-for="slice">Open Sheet</button>
+        <button class="btn" id="addFrames" data-for="pack" hidden>Add Frames</button>
+        <button class="btn" id="addFolder" data-for="pack" hidden>Add Folder</button>
+        <input id="sheetIn" type="file" accept="image/png,image/gif,image/webp,image/bmp,image/jpeg" hidden>
+        <input id="framesIn" type="file" accept="image/png,image/gif,image/webp,image/bmp,image/jpeg" multiple hidden>
+        <input id="folderIn" type="file" webkitdirectory multiple hidden>
+      </div>
+    </div>
+
+    <div class="row" id="tabs" style="gap:6px">
+      <button class="chip on" data-tab="slice">✠ Slice a sheet</button>
+      <button class="chip" data-tab="pack">✠ Pack frames</button>
+    </div>
+
+    <div class="ss-grid">
+      <div class="ss-main">
+        <div class="panel up-view">
+          <div class="up-head"><span class="lbl" id="viewLbl">Sheet</span><span class="mono muted"><span class="view-pos" id="pos"></span><span id="sheetSize">—</span></span></div>
+          <div class="viewer" id="view">
+            <canvas></canvas>
+            <span class="muted view-hint" id="hint"></span>
+          </div>
+          <div class="row view-bar">
+            <button class="chip" data-act="out" title="Zoom out">−</button>
+            <span class="mono zl" id="zoom">—</span>
+            <button class="chip" data-act="in" title="Zoom in">+</button>
+            <button class="chip" data-act="fit">Fit</button>
+            <button class="chip" data-act="one">1:1</button>
+            <span class="muted" id="viewTip" style="font-size:15px;margin-left:8px">Click a cell to include / exclude it</span>
+          </div>
+        </div>
+
+        <div class="panel ss-frames">
+          <div class="up-head"><span class="lbl">Frames · animation order</span><span class="mono muted" id="fCount">0</span></div>
+          <div class="strip" id="strip"></div>
+          <div class="row" style="gap:6px">
+            <button class="chip sm" data-strip="all" data-for="slice">Select all</button>
+            <button class="chip sm" data-strip="none" data-for="slice">Select none</button>
+            <button class="chip sm" data-strip="sort" data-for="pack" hidden>Sort A→Z</button>
+            <button class="chip sm" data-strip="reverse">Reverse</button>
+            <button class="chip sm" data-strip="clear" data-for="pack" hidden>Clear</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="ss-side">
+        <div class="panel">
+          <div class="up-head"><span class="lbl">Preview</span><span class="mono muted" id="fNow">—</span></div>
+          <canvas id="anim"></canvas>
+          <div class="row" style="gap:6px">
+            <button class="chip sm on" id="playBtn">❚❚ Pause</button>
+            <button class="chip sm" id="pingBtn">Ping-pong</button>
+            <button class="chip sm" id="prevBtn" title="Previous frame">◀</button>
+            <button class="chip sm" id="nextBtn" title="Next frame">▶</button>
+          </div>
+          <label class="sl"><span class="sl-name">Speed</span><input type="range" id="fps" min="1" max="60" value="10"><span class="mono sl-val" id="fpsVal">10 fps</span></label>
+          <div class="row" style="gap:5px" id="bgs"></div>
+        </div>
+
+        <div class="panel" id="sliceOpts" data-for="slice">
+          <span class="lbl">Slice</span>
+          <div class="row" style="gap:5px" id="modes">
+            <button class="chip sm on" data-mode="size">Cell size</button>
+            <button class="chip sm" data-mode="count">Columns × Rows</button>
+            <button class="chip sm" data-mode="auto">Auto detect</button>
+          </div>
+          <div class="ss-fields">
+            <label class="nf" data-m="size"><span>Cell width</span><input class="input" type="number" min="1" data-k="cw"></label>
+            <label class="nf" data-m="size"><span>Cell height</span><input class="input" type="number" min="1" data-k="ch"></label>
+            <label class="nf" data-m="count" hidden><span>Columns</span><input class="input" type="number" min="1" data-k="cols"></label>
+            <label class="nf" data-m="count" hidden><span>Rows</span><input class="input" type="number" min="1" data-k="rows"></label>
+            <label class="nf" data-m="grid"><span>Offset X</span><input class="input" type="number" min="0" data-k="ox"></label>
+            <label class="nf" data-m="grid"><span>Offset Y</span><input class="input" type="number" min="0" data-k="oy"></label>
+            <label class="nf" data-m="grid"><span>Spacing X</span><input class="input" type="number" min="0" data-k="sx"></label>
+            <label class="nf" data-m="grid"><span>Spacing Y</span><input class="input" type="number" min="0" data-k="sy"></label>
+          </div>
+          <div class="row" style="gap:5px">
+            <button class="chip sm on" id="skipBtn" data-m="grid">Skip empty cells</button>
+            <button class="chip sm" id="guessBtn" data-m="grid" title="Guess the cell size from the sheet">Guess cell size</button>
+          </div>
+          <p class="muted" id="autoTip" style="font-size:15px" hidden>Finds every separate sprite on a transparent (or solid-color) background, in reading order.</p>
+        </div>
+
+        <div class="panel" id="packOpts" data-for="pack" hidden>
+          <span class="lbl">Pack</span>
+          <div class="row" style="gap:5px" id="layouts">
+            <button class="chip sm on" data-layout="grid">Grid</button>
+            <button class="chip sm" data-layout="tight">Tight</button>
+          </div>
+          <div class="ss-fields">
+            <label class="nf" data-l="grid"><span>Columns (0 = auto)</span><input class="input" type="number" min="0" data-p="cols"></label>
+            <label class="nf"><span>Padding</span><input class="input" type="number" min="0" max="64" data-p="pad"></label>
+          </div>
+          <div class="row" style="gap:5px">
+            <button class="chip sm on" id="trimBtn" data-l="tight" hidden>Trim transparent</button>
+            <button class="chip sm" id="potBtn">Power of two</button>
+          </div>
+          <p class="muted" style="font-size:15px">Grid: equal cells, easy to slice in any engine. Tight: smallest sheet, needs the JSON.</p>
+        </div>
+
+        <div class="panel export">
+          <span class="lbl">Export</span>
+          <button class="chip" data-exp="sheet" data-for="pack" hidden>Sheet PNG</button>
+          <button class="chip" data-exp="json" title="TexturePacker / Aseprite JSON (Hash) — Phaser, Pixi, Godot plugins">JSON (Hash)</button>
+          <button class="chip" data-exp="bundle" data-for="pack" hidden>PNG + JSON → ZIP</button>
+          <button class="chip" data-exp="frames">Frames → ZIP</button>
+          <button class="chip" data-exp="strip" data-for="slice">Selected frames → strip PNG</button>
+          <button class="chip" data-exp="gif">Animated GIF</button>
+          <div class="row" style="gap:5px;align-items:center"><span class="lbl" style="font-size:10px">GIF scale</span><span class="row" style="gap:5px" id="gifScales"></span></div>
+          <button class="chip" data-exp="topack" data-for="slice" title="Use these frames in the Pack tab">Send frames to Pack →</button>
+        </div>
+      </div>
+    </div>
+
+    <p class="muted" style="font-size:16px">Scroll to zoom · drag to pan · double-click to fit · drop images on the view. Everything stays in your browser.</p>
+  </main>
+</div>
+<script src="../js/layout.js"></script>
+<script src="../js/zip.js"></script>
+<script src="../js/gif.js"></script>
+<script src="../js/viewer.js"></script>
+<script src="../js/sprite.js"></script>
+</body>
+</html>
